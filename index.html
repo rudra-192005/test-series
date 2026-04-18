@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PrepMaster — NEET & IIT JEE Test Series</title>
+    <meta name="description" content="Quick revision test series for NEET and IIT JEE. Practice MCQs with detailed solutions and topic-wise analysis.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="bg-mesh"></div>
+    <div class="bg-orb bg-orb-1"></div>
+    <div class="bg-orb bg-orb-2"></div>
+    <div class="bg-orb bg-orb-3"></div>
+
+    <!-- ====== HEADER ====== -->
+    <header class="app-header" id="appHeader">
+        <div class="header-left">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 36 36" fill="none">
+                        <rect x="2" y="2" width="32" height="32" rx="10" fill="url(#lgrd)"/>
+                        <path d="M12 18L16 22L24 14" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs><linearGradient id="lgrd" x1="0" y1="0" x2="36" y2="36"><stop stop-color="#6366F1"/><stop offset="1" stop-color="#06B6D4"/></linearGradient></defs>
+                    </svg>
+                </div>
+                <div class="logo-text">
+                    <span class="logo-name">PrepMaster</span>
+                    <span class="logo-tag">NEET & IIT JEE</span>
+                </div>
+            </div>
+        </div>
+        <div class="header-right">
+            <div class="streak-badge" id="streakBadge">
+                <span class="streak-fire">🔥</span>
+                <span class="streak-count" id="streakCount">0</span>
+            </div>
+            <div class="score-badge" id="scoreBadge">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+                <span id="totalScore">0</span> pts
+            </div>
+        </div>
+    </header>
+
+    <!-- ====== MAIN CONTENT ====== -->
+    <main class="app-main">
+
+        <!-- ===== HOME SCREEN ===== -->
+        <section class="screen active" id="screen-home">
+            <div class="hero-section">
+                <div class="hero-content">
+                    <h1 class="hero-title">Ace Your <span class="gradient-text">NEET & IIT JEE</span></h1>
+                    <p class="hero-subtitle">Quick revision test series with detailed solutions. Practice topic-wise MCQs and track your progress.</p>
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <span class="hero-stat-value">200+</span>
+                            <span class="hero-stat-label">Questions</span>
+                        </div>
+                        <div class="hero-stat">
+                            <span class="hero-stat-value">4</span>
+                            <span class="hero-stat-label">Subjects</span>
+                        </div>
+                        <div class="hero-stat">
+                            <span class="hero-stat-value">20+</span>
+                            <span class="hero-stat-label">Topics</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Exam Selection -->
+            <div class="section-title">
+                <h2>Choose Your Exam</h2>
+                <p>Select an exam to start practicing</p>
+            </div>
+            <div class="exam-cards">
+                <div class="exam-card neet-card" data-exam="neet">
+                    <div class="exam-card-glow"></div>
+                    <div class="exam-badge">MEDICAL</div>
+                    <div class="exam-icon">🩺</div>
+                    <h3>NEET</h3>
+                    <p>Physics, Chemistry, Biology</p>
+                    <div class="exam-subjects">
+                        <span class="exam-sub-tag">Physics</span>
+                        <span class="exam-sub-tag">Chemistry</span>
+                        <span class="exam-sub-tag">Biology</span>
+                    </div>
+                    <button class="exam-start-btn">Start Practice →</button>
+                </div>
+                <div class="exam-card jee-card" data-exam="jee">
+                    <div class="exam-card-glow"></div>
+                    <div class="exam-badge">ENGINEERING</div>
+                    <div class="exam-icon">⚡</div>
+                    <h3>IIT JEE</h3>
+                    <p>Physics, Chemistry, Mathematics</p>
+                    <div class="exam-subjects">
+                        <span class="exam-sub-tag">Physics</span>
+                        <span class="exam-sub-tag">Chemistry</span>
+                        <span class="exam-sub-tag">Maths</span>
+                    </div>
+                    <button class="exam-start-btn">Start Practice →</button>
+                </div>
+            </div>
+
+            <!-- Recent Performance -->
+            <div class="section-title" id="recentPerfSection" style="display:none;">
+                <h2>📊 Your Performance</h2>
+                <p>Track your progress across subjects</p>
+            </div>
+            <div class="performance-grid" id="performanceGrid" style="display:none;"></div>
+        </section>
+
+        <!-- ===== SUBJECT SELECTION SCREEN ===== -->
+        <section class="screen" id="screen-subjects">
+            <button class="back-btn" data-goto="home">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="15 18 9 12 15 6"/></svg>
+                Back
+            </button>
+            <div class="section-title">
+                <h2 id="examTitle">Select Subject</h2>
+                <p id="examSubtitle">Choose a subject to practice</p>
+            </div>
+            <div class="subjects-grid" id="subjectsGrid"></div>
+        </section>
+
+        <!-- ===== TOPIC SELECTION SCREEN ===== -->
+        <section class="screen" id="screen-topics">
+            <button class="back-btn" data-goto="subjects">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="15 18 9 12 15 6"/></svg>
+                Back
+            </button>
+            <div class="section-title">
+                <h2 id="subjectTitle">Select Topic</h2>
+                <p id="subjectSubtitle">Choose a topic for quick revision</p>
+            </div>
+            <div class="topics-grid" id="topicsGrid"></div>
+            <div class="quick-test-section">
+                <button class="btn btn-primary btn-lg" id="mixedTestBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>
+                    Mixed Questions (All Topics)
+                </button>
+            </div>
+        </section>
+
+        <!-- ===== QUIZ SCREEN ===== -->
+        <section class="screen" id="screen-quiz">
+            <div class="quiz-header">
+                <button class="back-btn" id="quitQuizBtn">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                    Quit
+                </button>
+                <div class="quiz-info">
+                    <span class="quiz-topic-badge" id="quizTopicBadge">Topic</span>
+                    <span class="quiz-progress" id="quizProgress">1/10</span>
+                </div>
+                <div class="quiz-timer" id="quizTimer">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span id="timerDisplay">00:00</span>
+                </div>
+            </div>
+
+            <!-- Progress Bar -->
+            <div class="quiz-progress-bar">
+                <div class="quiz-progress-fill" id="quizProgressFill"></div>
+            </div>
+
+            <!-- Question Area -->
+            <div class="question-container" id="questionContainer">
+                <div class="question-meta">
+                    <span class="q-number" id="qNumber">Q.1</span>
+                    <span class="q-topic" id="qTopic">Topic Name</span>
+                    <span class="q-difficulty" id="qDifficulty">Medium</span>
+                </div>
+                <div class="question-text" id="questionText">
+                    Loading question...
+                </div>
+                <div class="options-list" id="optionsList">
+                    <!-- Options rendered dynamically -->
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="quiz-actions">
+                <button class="btn btn-outline" id="skipBtn">Skip →</button>
+                <button class="btn btn-primary" id="submitAnswerBtn" disabled>Check Answer</button>
+            </div>
+
+            <!-- Solution Panel (shown after answering) -->
+            <div class="solution-panel" id="solutionPanel" style="display:none;">
+                <div class="solution-header" id="solutionHeader">
+                    <!-- Correct/Wrong indicator -->
+                </div>
+                <div class="solution-body">
+                    <div class="solution-topic-info" id="solutionTopicInfo">
+                        <!-- Topic info -->
+                    </div>
+                    <div class="solution-explanation" id="solutionExplanation">
+                        <!-- Detailed solution -->
+                    </div>
+                </div>
+                <button class="btn btn-primary btn-lg" id="nextQuestionBtn">
+                    Next Question →
+                </button>
+            </div>
+        </section>
+
+        <!-- ===== RESULTS SCREEN ===== -->
+        <section class="screen" id="screen-results">
+            <div class="results-container">
+                <div class="results-header" id="resultsHeader">
+                    <!-- Score circle -->
+                </div>
+                <div class="results-stats" id="resultsStats">
+                    <!-- Stats -->
+                </div>
+                <div class="results-breakdown" id="resultsBreakdown">
+                    <!-- Question-by-question breakdown -->
+                </div>
+                <div class="results-actions">
+                    <button class="btn btn-outline btn-lg" id="reviewAnswersBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+                        Review Answers
+                    </button>
+                    <button class="btn btn-primary btn-lg" id="retryTestBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+                        Try Again
+                    </button>
+                    <button class="btn btn-outline btn-lg" id="homeBtn">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                        Home
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== REVIEW SCREEN ===== -->
+        <section class="screen" id="screen-review">
+            <button class="back-btn" id="backFromReview">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20" height="20"><polyline points="15 18 9 12 15 6"/></svg>
+                Back to Results
+            </button>
+            <div class="section-title">
+                <h2>📝 Review All Answers</h2>
+                <p>Study the solutions for questions you got wrong</p>
+            </div>
+            <div class="review-filter">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="wrong">❌ Wrong Only</button>
+                <button class="filter-btn" data-filter="correct">✅ Correct Only</button>
+                <button class="filter-btn" data-filter="skipped">⏭️ Skipped</button>
+            </div>
+            <div class="review-list" id="reviewList"></div>
+        </section>
+
+    </main>
+
+    <!-- Credit Badge -->
+    <div class="credit-badge">
+        Made with ❤️ by <span>Rudra Shandilya</span>
+    </div>
+
+    <!-- Toast -->
+    <div class="toast" id="toast"><span id="toastMsg">Saved!</span></div>
+
+    <script src="questions.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
